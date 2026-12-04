@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* Palette carried over from the old jadenoca.com ("Tiles": dark glass, one cool blue accent).
+   Change colors here only. */
+:root {
+  --color-bg: #0b0c0f;
+  --color-bg-alt: #101216;
+  --color-surface: rgba(255, 255, 255, 0.055);
+  --color-surface-2: rgba(255, 255, 255, 0.09);
+  --color-text: #e8e9eb;
+  --color-ink: #ffffff; /* headings and strong text */
+  --color-muted: #8b8f98;
+  --color-line: rgba(255, 255, 255, 0.1);
+  --color-accent: #5b8cff;
+  --color-accent-soft: #8fb0ff;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-bg-alt: var(--color-bg-alt);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-text: var(--color-text);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  /* Faint blue glows so the dark canvas is not flat black */
+  background-image:
+    radial-gradient(1100px 520px at 75% -10%, rgba(91, 140, 255, 0.08), transparent 65%),
+    radial-gradient(900px 500px at 10% 110%, rgba(91, 140, 255, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Card surface: a faint fill and one border. Used only for things you compare or click
+   (the offer, testimonials, the form), not for every block of text. */
+.tile {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+.tile-hover:hover {
+  background: var(--color-surface-2);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* White pill button; turns into an outline on hover */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: var(--color-bg);
+  font-weight: 600;
+  padding: 0.8rem 1.6rem;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+.btn:hover {
+  background: transparent;
+  color: #ffffff;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Unfilled placeholders: highlighted so they cannot ship by accident */
+.todo {
+  background: rgba(255, 214, 10, 0.16);
+  color: #ffe27a;
+  border-radius: 4px;
+  padding: 0 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Fade-in on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,5 +1,9 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Rules for any AI agent editing this site
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+1. Never invent facts: no made-up testimonials, numbers, client names, logos, results, dates, or quotes.
+2. Never write the headline, promise line, problem block, or FAQ answers in Jaden's voice. Leave a `[TODO: ...]` placeholder and log it in MORNING_QUESTIONS.md.
+3. Clients who can be named: Doby, plus the six in the video testimonials Jaden listed on 2026-12-04
+   (Will, Dane, Yachi, Remaster, Vish, Eric). Anyone else is a descriptor until he says otherwise.
+4. No prices anywhere (Jaden reconfirmed 2026-12-04: the paid call's price lives only in Calendly). No em dashes anywhere. Instagram short form only.
+5. All copy and numbers live in `content/site.ts`. Edit there, not in the components.
+6. This is Next.js 16 with static export. APIs differ from older versions, so read the matching guide in `node_modules/next/dist/docs/` before changing framework code.
