@@ -40,7 +40,7 @@ export default function Home() {
   const testimonialsSection = (
     <>
       {/* Testimonials: client videos with their result, then any client text screenshots */}
-        <section id="testimonials" className={section}>
+        <section id="testimonials" className={hasVsl ? section : "pb-14 pt-10 sm:pb-20 sm:pt-12"}>
           <div className={column}>
             <Reveal>
               <p className={eyebrow}>Testimonials</p>
@@ -82,7 +82,7 @@ export default function Home() {
       <Header />
       <main>
         {/* 1. Headline + VSL. No fade-in, so the first screen is complete the moment it loads. */}
-        <section className={`${column} pb-14 pt-12 sm:pb-20 sm:pt-20`}>
+        <section className={`${column} pt-12 sm:pt-20 ${hasVsl ? "pb-14 sm:pb-20" : ""}`}>
           <p className={eyebrow}>{hero.eyebrow}</p>
           <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">
             <T>{hero.headline}</T>
