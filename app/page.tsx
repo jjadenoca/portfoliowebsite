@@ -11,7 +11,7 @@ import { hero, offer, profile, site, story, testimonials } from "@/content/site"
 
 // One narrow, left-aligned column top to bottom (layout modeled on topcreatorreserve.com).
 const column = "mx-auto max-w-2xl px-5 sm:px-8";
-const section = "py-14 sm:py-20";
+const section = "py-8 sm:py-12";
 const eyebrow = "text-sm text-muted";
 const heading = "mt-3 font-display text-3xl font-medium leading-tight sm:text-4xl";
 
@@ -40,7 +40,7 @@ export default function Home() {
   const testimonialsSection = (
     <>
       {/* Testimonials: client videos with their result, then any client text screenshots */}
-        <section id="testimonials" className={hasVsl ? section : "pb-14 pt-10 sm:pb-20 sm:pt-12"}>
+        <section id="testimonials" className={hasVsl ? section : "pb-8 pt-8 sm:pb-12 sm:pt-10"}>
           <div className={column}>
             <>
               <p className={eyebrow}>Testimonials</p>
@@ -77,7 +77,7 @@ export default function Home() {
       <Header />
       <main>
         {/* 1. Headline + VSL. No fade-in, so the first screen is complete the moment it loads. */}
-        <section className={`${column} pt-12 sm:pt-20 ${hasVsl ? "pb-14 sm:pb-20" : ""}`}>
+        <section className={`${column} pt-12 sm:pt-20 ${hasVsl ? "pb-8 sm:pb-12" : ""}`}>
           <p className={eyebrow}>{hero.eyebrow}</p>
           <h1 className="mt-4 font-display text-4xl font-medium leading-[1.08] sm:text-5xl">
             <T>{hero.headline}</T>
@@ -168,7 +168,7 @@ export default function Home() {
               </div>
             </>
             <>
-              <h3 className="mt-14 font-display text-2xl font-medium leading-tight sm:text-3xl">
+              <h3 className="mt-10 font-display text-2xl font-medium leading-tight sm:text-3xl">
                 {story.comeIn.headline}
               </h3>
             </>
