@@ -41,10 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${bricolage.variable} ${plusJakarta.variable} antialiased`}>
       <body className="font-sans">
-        {/* Without JavaScript, show everything instead of waiting for scroll animations */}
-        <noscript>
-          <style>{`.reveal{opacity:1;transform:none}.step-line span{transform:scaleX(1)}`}</style>
-        </noscript>
         {children}
       </body>
     </html>

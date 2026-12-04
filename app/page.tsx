@@ -1,9 +1,9 @@
+import { Fragment } from "react";
 import ApplyButton from "@/components/ApplyButton";
 import ApplyForm from "@/components/ApplyForm";
 import ClientTexts from "@/components/ClientTexts";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import Reveal from "@/components/Reveal";
 import T from "@/components/T";
 import Vsl from "@/components/Vsl";
 import { getVsl } from "@/lib/files";
@@ -12,8 +12,8 @@ import { hero, offer, profile, site, story, testimonials } from "@/content/site"
 // One narrow, left-aligned column top to bottom (layout modeled on topcreatorreserve.com).
 const column = "mx-auto max-w-2xl px-5 sm:px-8";
 const section = "py-14 sm:py-20";
-const eyebrow = "text-sm font-semibold text-accent";
-const heading = "mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl";
+const eyebrow = "text-sm text-muted";
+const heading = "mt-3 font-display text-3xl font-medium leading-tight sm:text-4xl";
 
 function Check() {
   return (
@@ -42,12 +42,12 @@ export default function Home() {
       {/* Testimonials: client videos with their result, then any client text screenshots */}
         <section id="testimonials" className={hasVsl ? section : "pb-14 pt-10 sm:pb-20 sm:pt-12"}>
           <div className={column}>
-            <Reveal>
+            <>
               <p className={eyebrow}>Testimonials</p>
-            </Reveal>
+            </>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
-              {testimonials.map((t, i) => (
-                <Reveal key={t.video} delay={(i % 2) * 100} className="h-full">
+              {testimonials.map((t) => (
+                <div key={t.video} className="h-full">
                   <figure className="tile flex h-full flex-col overflow-hidden">
                     <video
                       src={`/testimonial-videos/${t.video}.mp4`}
@@ -63,7 +63,7 @@ export default function Home() {
                       {t.line.split(" ").slice(1).join(" ")}
                     </figcaption>
                   </figure>
-                </Reveal>
+                </div>
               ))}
             </div>
             <ClientTexts />
@@ -79,7 +79,7 @@ export default function Home() {
         {/* 1. Headline + VSL. No fade-in, so the first screen is complete the moment it loads. */}
         <section className={`${column} pt-12 sm:pt-20 ${hasVsl ? "pb-14 sm:pb-20" : ""}`}>
           <p className={eyebrow}>{hero.eyebrow}</p>
-          <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-medium leading-[1.08] sm:text-5xl">
             <T>{hero.headline}</T>
           </h1>
           <ApplyButton className="mt-8" />
@@ -91,12 +91,12 @@ export default function Home() {
         {/* 2. Deliverables: the one offer */}
         <section id="offer" className={section}>
           <div className={column}>
-            <Reveal>
+            <>
               <p className={eyebrow}>What you get</p>
               <div className="tile mt-4 p-6 sm:p-8">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="font-display text-3xl font-semibold">{offer.name}</h2>
-                  <p className="shrink-0 text-sm font-semibold text-accent">{offer.spotsLeft} spots left</p>
+                  <h2 className="font-display text-3xl font-medium">{offer.name}</h2>
+                  <p className="shrink-0 text-sm text-muted">{offer.spotsLeft} spots left</p>
                 </div>
                 <ul className="mt-6 space-y-3 border-t border-line pt-6">
                   {offer.included.map((item) => (
@@ -108,26 +108,26 @@ export default function Home() {
                 </ul>
                 <ApplyButton className="mt-8 w-full" />
               </div>
-            </Reveal>
+            </>
           </div>
         </section>
 
         {/* 3. My story, then "here's where you come in" */}
         <section id="story" className={section}>
           <div className={column}>
-            <Reveal>
+            <>
               <p className={eyebrow}>My story</p>
               <h2 className={heading}>{story.headline}</h2>
-            </Reveal>
+            </>
             <div className="mt-6 space-y-4 text-lg text-text">
               {story.paragraphs.map((p, i) => (
-                <Reveal key={i}>
+                <Fragment key={i}>
                   <p>{p}</p>
-                </Reveal>
+                </Fragment>
               ))}
             </div>
             {/* Profile card: stands in for the old then/now photos */}
-            <Reveal>
+            <>
               <div className="tile mt-10 p-6">
                 <div className="flex items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -139,14 +139,14 @@ export default function Home() {
                     className="h-20 w-20 shrink-0 rounded-full border border-line object-cover sm:h-24 sm:w-24"
                   />
                   <div>
-                    <p className="font-display text-2xl font-semibold text-ink">{profile.name}</p>
+                    <p className="font-display text-2xl font-medium text-ink">{profile.name}</p>
                     <p className="text-muted">@{site.instagramHandle}</p>
                   </div>
                 </div>
                 <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-6">
                   {profile.stats.map((stat) => (
                     <div key={stat.label}>
-                      <dd className="font-display text-3xl font-semibold text-ink">{stat.value}</dd>
+                      <dd className="font-display text-3xl font-medium text-ink">{stat.value}</dd>
                       <dt className="mt-1 text-sm text-muted">{stat.label}</dt>
                     </div>
                   ))}
@@ -158,7 +158,7 @@ export default function Home() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex rounded-full border border-line px-4 py-2 text-sm font-semibold text-text transition hover:border-white/30 hover:text-ink"
+                        className="inline-flex rounded-[10px] border border-line px-4 py-2 text-sm font-medium text-text transition hover:border-white/30 hover:text-ink"
                       >
                         {link.label}
                       </a>
@@ -166,17 +166,17 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-            </Reveal>
-            <Reveal>
-              <h3 className="mt-14 font-display text-2xl font-semibold leading-tight sm:text-3xl">
+            </>
+            <>
+              <h3 className="mt-14 font-display text-2xl font-medium leading-tight sm:text-3xl">
                 {story.comeIn.headline}
               </h3>
-            </Reveal>
+            </>
             <div className="mt-4 space-y-4 text-lg text-text">
               {story.comeIn.paragraphs.map((p, i) => (
-                <Reveal key={i}>
+                <Fragment key={i}>
                   <p>{p}</p>
-                </Reveal>
+                </Fragment>
               ))}
             </div>
             <ApplyButton className="mt-8" />
@@ -188,14 +188,14 @@ export default function Home() {
         {/* 5. Book a call (short form, then the Calendly calendar) */}
         <section id="apply" className={section}>
           <div className={column}>
-            <Reveal>
-              <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">Book a call</h2>
-            </Reveal>
-            <Reveal>
+            <>
+              <h2 className="font-display text-3xl font-medium leading-tight sm:text-4xl">Book a call</h2>
+            </>
+            <>
               <div className="tile mt-6 p-6 sm:p-8">
                 <ApplyForm />
               </div>
-            </Reveal>
+            </>
           </div>
         </section>
       </main>

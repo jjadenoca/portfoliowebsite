@@ -102,8 +102,8 @@ export default function ApplyForm() {
     const paid = outcome === "paid";
     return (
       <div>
-        <p className="text-sm font-semibold text-accent">Last step</p>
-        <h3 className="mt-2 font-display text-3xl font-semibold leading-tight">
+        <p className="text-sm text-muted">Last step</p>
+        <h3 className="mt-2 font-display text-3xl font-medium leading-tight">
           {paid ? paidCall.title : "Pick a time"}
         </h3>
         <iframe
@@ -123,15 +123,15 @@ export default function ApplyForm() {
         </span>
         <span className="h-0.5 flex-1 bg-line">
           <span
-            className="block h-full bg-accent transition-all duration-500"
-            style={{ width: `${((index + 1) / questions.length) * 100}%` }}
+            className="block h-full origin-left bg-accent transition-transform duration-500"
+            style={{ transform: `scaleX(${(index + 1) / questions.length})` }}
           />
         </span>
       </div>
 
       {q.kind === "choice" ? (
         <fieldset className="mt-8" disabled={sending}>
-          <legend className="font-display text-2xl font-semibold leading-snug text-ink">{q.label}</legend>
+          <legend className="font-display text-2xl font-medium leading-snug text-ink">{q.label}</legend>
           <div className="mt-4 space-y-2">
             {q.options.map((option) => (
               <button
@@ -148,7 +148,7 @@ export default function ApplyForm() {
         </fieldset>
       ) : (
         <form onSubmit={submitText} className="mt-8">
-          <label className="block font-display text-2xl font-semibold leading-snug text-ink">
+          <label className="block font-display text-2xl font-medium leading-snug text-ink">
             {q.label}
             {q.kind === "long" ? (
               <textarea
@@ -191,7 +191,7 @@ export default function ApplyForm() {
             interacted.current = true;
             setIndex(index - 1);
           }}
-          className="mt-4 rounded-full py-2 text-sm font-semibold text-muted transition hover:text-ink"
+          className="mt-4 rounded-[10px] py-2 text-sm font-medium text-muted transition hover:text-ink"
         >
           ← Back
         </button>
