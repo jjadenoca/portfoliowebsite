@@ -55,11 +55,12 @@ export const hero = {
 // One offer only (Jaden, 2026-12-03: "lets just do coaching only").
 // Spots left are typed in by hand. Update when a spot fills.
 export const offer = {
-  name: "Consulting",
+  // Jaden, 2026-12-04: card title "Consulting - 90 days", first bullet "to build your" (was "to map out your").
+  name: "Consulting - 90 days",
   spotsLeft: 5,
   // From Jaden, 2026-12-03. He asked not to say "You execute".
   included: [
-    "1-hour onboarding call to map out your 90-day success roadmap",
+    "1-hour onboarding call to build your 90-day success roadmap",
     "12 weekly 30-minute 1:1 check-ins",
     "24/7 text access",
   ],
