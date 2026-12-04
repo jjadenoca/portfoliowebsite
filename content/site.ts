@@ -24,11 +24,18 @@ export const site = {
 // headline, VSL, deliverables, my story, testimonials, then the book-a-call form.
 
 export const hero = {
-  // All three lines are Jaden's own words (2026-12-04), used as written.
+  // All of this is Jaden's own words, used as written (2026-12-04). Only change: "->" became an arrow.
   eyebrow: "For stuck creators who want to find their unique edge",
-  headline: "You've gone viral a few times. You're still stuck under 10K. It's not an effort problem.",
-  subline:
-    "You don't need more \"viral hooks\" or \"trending formats.\" You need a mentor who understands how to turn your story into an edge",
+  headline: "Your story is your unfair advantage. You just don't know how to tell it.",
+  // Under the headline, one line per client. The first word of each line is shown bold (the client's name).
+  proof: [
+    "Will grew 2,000 \u2192 3,000 followers as a Chinese Ecom owner.",
+    "Dane went viral as an ex-D1 basketball player and made $11k from UGC.",
+    "Yachi went from stuck at 100 to 1,700 within 30 days after making robotics content.",
+    "Remaster went from 10 to 6,000 followers after talking about public speaking.",
+    "Vish went from 5,000 to 10,000 followers after leaning into startups and storytelling.",
+    "Eric hit 1.4k followers with comedic Mandarin lessons.",
+  ],
 };
 
 // The VSL plays from a file: drop it in public/ as vsl.mp4 (or .webm / .mov).
