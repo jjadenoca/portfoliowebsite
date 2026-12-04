@@ -13,7 +13,7 @@ hosted on Vercel from this repo (`jjadenoca/portfoliowebsite`). A push to `main`
 ## Design (2026-12-03)
 
 - **Colors are the old jadenoca.com palette, by Jaden's request:** dark `#0B0C0F` with faint blue
-  glows, white pill buttons, one blue accent `#5B8CFF`, Bricolage Grotesque headings and Plus Jakarta Sans text.
+  glows, one blue accent `#5B8CFF`, blue pill buttons with white text (`#3566EE`, a deeper blue so white text passes contrast; Jaden, 2026-12-04), Bricolage Grotesque headings and Plus Jakarta Sans text.
   Tokens live at the top of `app/globals.css`.
 - **Layout reference: topcreatorreserve.com** (Jaden, 2026-12-03: "i like mirroring after this site";
   replaces viewz.gg and contentacademy.io). One narrow, left-aligned column. Section order is his:
