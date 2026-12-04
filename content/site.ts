@@ -24,7 +24,7 @@ export const site = {
 // headline, VSL, deliverables, my story, testimonials, then the book-a-call form.
 
 // Video testimonials. One line per client, Jaden's own words (2026-12-04, used as written; "->" became
-// an arrow). The same line shows under the client's video and in the hero list. He named all six, which
+// an arrow). The line shows under the client's video (it used to be repeated under the headline; Jaden removed that 2026-12-04). He named all six, which
 // overrides the earlier "Doby only" rule for these. Videos and cover frames: public/testimonial-videos/
 // <video>.mp4/.jpg (compressed from his Drive folder). The first word of each line is the client's name.
 export type Testimonial = {
@@ -45,8 +45,6 @@ export const hero = {
   // All of this is Jaden's own words, used as written (2026-12-04).
   eyebrow: "For stuck creators who want to find their unique edge",
   headline: "Your story is your unfair advantage. You just don't know how to tell it.",
-  // Under the headline: the same one-line results that sit under each testimonial video.
-  proof: testimonials.map((t) => t.line),
 };
 
 // The VSL plays from a file: drop it in public/ as vsl.mp4 (or .webm / .mov).

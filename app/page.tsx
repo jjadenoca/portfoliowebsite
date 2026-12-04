@@ -82,16 +82,6 @@ export default function Home() {
           <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">
             <T>{hero.headline}</T>
           </h1>
-          <ul className="mt-6 space-y-3 text-lg text-muted">
-            {hero.proof.map((line) => {
-              const [name, ...rest] = line.split(" ");
-              return (
-                <li key={line}>
-                  <span className="font-semibold text-ink">{name}</span> {rest.join(" ")}
-                </li>
-              );
-            })}
-          </ul>
           <ApplyButton className="mt-8" />
           <Vsl />
         </section>
