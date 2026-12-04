@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import T from "@/components/T";
 import Vsl from "@/components/Vsl";
+import { getVsl } from "@/lib/files";
 import { hero, offer, profile, site, story, testimonials } from "@/content/site";
 
 // One narrow, left-aligned column top to bottom (layout modeled on topcreatorreserve.com).
@@ -32,6 +33,50 @@ function Check() {
 }
 
 export default function Home() {
+  // Jaden, 2026-12-04: until the VSL exists, testimonials sit right under the headline in its place.
+  // Once public/vsl.mp4 is added they go back to after the story.
+  const hasVsl = getVsl().src !== null;
+
+  const testimonialsSection = (
+    <>
+      {/* Testimonials: client videos with their result, then any client text screenshots */}
+        <section id="testimonials" className={section}>
+          <div className={column}>
+            <Reveal>
+              <p className={eyebrow}>Testimonials</p>
+            </Reveal>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
+              {testimonials.map((t, i) => (
+                <Reveal key={t.name} delay={(i % 2) * 100}>
+                  <figure className="tile overflow-hidden">
+                    <video
+                      src={`/testimonial-videos/${t.video}.mp4`}
+                      poster={`/testimonial-videos/${t.video}.jpg`}
+                      controls
+                      playsInline
+                      preload="none"
+                      aria-label={`${t.name}'s testimonial video`}
+                      className="aspect-[9/16] w-full bg-black object-cover"
+                    />
+                    <figcaption className="p-4">
+                      <p className="font-display text-lg font-semibold leading-snug text-ink sm:text-xl">
+                        {t.result}
+                      </p>
+                      <p className="mt-1 text-sm text-muted">
+                        {t.name}
+                        {t.context && `, ${t.context}`}
+                      </p>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+            <ClientTexts />
+          </div>
+        </section>
+    </>
+  );
+
   return (
     <>
       <Header />
@@ -48,6 +93,8 @@ export default function Home() {
           <ApplyButton className="mt-8" />
           <Vsl />
         </section>
+
+        {!hasVsl && testimonialsSection}
 
         {/* 2. Deliverables: the one offer */}
         <section id="offer" className={section}>
@@ -144,41 +191,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. Testimonials: client videos with their result, then any client text screenshots */}
-        <section id="testimonials" className={section}>
-          <div className={column}>
-            <Reveal>
-              <p className={eyebrow}>Testimonials</p>
-            </Reveal>
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
-              {testimonials.map((t, i) => (
-                <Reveal key={t.name} delay={(i % 2) * 100}>
-                  <figure className="tile overflow-hidden">
-                    <video
-                      src={`/testimonial-videos/${t.video}.mp4`}
-                      poster={`/testimonial-videos/${t.video}.jpg`}
-                      controls
-                      playsInline
-                      preload="none"
-                      aria-label={`${t.name}'s testimonial video`}
-                      className="aspect-[9/16] w-full bg-black object-cover"
-                    />
-                    <figcaption className="p-4">
-                      <p className="font-display text-lg font-semibold leading-snug text-ink sm:text-xl">
-                        {t.result}
-                      </p>
-                      <p className="mt-1 text-sm text-muted">
-                        {t.name}
-                        {t.context && `, ${t.context}`}
-                      </p>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
-            <ClientTexts />
-          </div>
-        </section>
+        {hasVsl && testimonialsSection}
 
         {/* 5. Book a call (short form, then the Calendly calendar) */}
         <section id="apply" className={section}>

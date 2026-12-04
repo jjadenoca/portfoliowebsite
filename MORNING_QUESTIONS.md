@@ -2,7 +2,7 @@
 
 Everything below goes in `content/site.ts` unless it says otherwise. Unfilled items show highlighted in yellow on the site. Most important first.
 
-Page order since 2026-12-03 (your call, modeled on topcreatorreserve.com): headline, VSL, what you get, my story, testimonials, book a call. One offer only.
+Page order since 2026-12-03 (your call, modeled on topcreatorreserve.com): headline, VSL, what you get, my story, testimonials, book a call. One offer only. Until the VSL file exists (you said tomorrow, 2026-12-05), the testimonials sit right under the headline instead; adding `public/vsl.mp4` and rebuilding moves them back to after the story on its own.
 
 - [ ] **VSL video.** Save it as `public/vsl.mp4` (`.webm` or `.mov` also work), optional cover `public/vsl-poster.jpg`, then rebuild. Until the file exists the video block is hidden (no empty box shows), so the page runs headline, button, then "What you get". It plays from your own site; a YouTube or Vimeo link would need a small code and security-header change. Keep it small: the six testimonial videos total 46 MB, so aim for under about 50 MB (compress it first).
 - [ ] **Last form question wording.** Your message read "how much would you be willing to reach those goals"; the form says "willing to invest to reach those goals". Change `qualify.budgetQuestion` if you meant something else.
