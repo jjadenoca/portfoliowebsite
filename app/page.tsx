@@ -47,25 +47,20 @@ export default function Home() {
             </Reveal>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
               {testimonials.map((t, i) => (
-                <Reveal key={t.name} delay={(i % 2) * 100}>
-                  <figure className="tile overflow-hidden">
+                <Reveal key={t.video} delay={(i % 2) * 100} className="h-full">
+                  <figure className="tile flex h-full flex-col overflow-hidden">
                     <video
                       src={`/testimonial-videos/${t.video}.mp4`}
                       poster={`/testimonial-videos/${t.video}.jpg`}
                       controls
                       playsInline
                       preload="none"
-                      aria-label={`${t.name}'s testimonial video`}
+                      aria-label={`${t.line.split(" ")[0]}'s testimonial video`}
                       className="aspect-[9/16] w-full bg-black object-cover"
                     />
-                    <figcaption className="p-4">
-                      <p className="font-display text-lg font-semibold leading-snug text-ink sm:text-xl">
-                        {t.result}
-                      </p>
-                      <p className="mt-1 text-sm text-muted">
-                        {t.name}
-                        {t.context && `, ${t.context}`}
-                      </p>
+                    <figcaption className="p-4 text-sm leading-snug text-muted sm:text-base">
+                      <span className="font-semibold text-ink">{t.line.split(" ")[0]}</span>{" "}
+                      {t.line.split(" ").slice(1).join(" ")}
                     </figcaption>
                   </figure>
                 </Reveal>

@@ -23,19 +23,30 @@ export const site = {
 // Page order (Jaden, 2026-12-03, modeled on topcreatorreserve.com):
 // headline, VSL, deliverables, my story, testimonials, then the book-a-call form.
 
+// Video testimonials. One line per client, Jaden's own words (2026-12-04, used as written; "->" became
+// an arrow). The same line shows under the client's video and in the hero list. He named all six, which
+// overrides the earlier "Doby only" rule for these. Videos and cover frames: public/testimonial-videos/
+// <video>.mp4/.jpg (compressed from his Drive folder). The first word of each line is the client's name.
+export type Testimonial = {
+  line: string;
+  video: string;
+};
+
+export const testimonials: Testimonial[] = [
+  { video: "will", line: "Will grew 2,000 \u2192 3,000 followers as a Chinese Ecom owner." },
+  { video: "dane", line: "Dane went viral as an ex-D1 basketball player and made $11k from UGC." },
+  { video: "yachi", line: "Yachi went from stuck at 100 to 1,700 within 30 days after making robotics content." },
+  { video: "remaster", line: "Remaster went from 10 to 6,000 followers after talking about public speaking." },
+  { video: "vish", line: "Vish went from 5,000 to 10,000 followers after leaning into startups and storytelling." },
+  { video: "eric", line: "Eric hit 1.4k followers with comedic Mandarin lessons." },
+];
+
 export const hero = {
-  // All of this is Jaden's own words, used as written (2026-12-04). Only change: "->" became an arrow.
+  // All of this is Jaden's own words, used as written (2026-12-04).
   eyebrow: "For stuck creators who want to find their unique edge",
   headline: "Your story is your unfair advantage. You just don't know how to tell it.",
-  // Under the headline, one line per client. The first word of each line is shown bold (the client's name).
-  proof: [
-    "Will grew 2,000 \u2192 3,000 followers as a Chinese Ecom owner.",
-    "Dane went viral as an ex-D1 basketball player and made $11k from UGC.",
-    "Yachi went from stuck at 100 to 1,700 within 30 days after making robotics content.",
-    "Remaster went from 10 to 6,000 followers after talking about public speaking.",
-    "Vish went from 5,000 to 10,000 followers after leaning into startups and storytelling.",
-    "Eric hit 1.4k followers with comedic Mandarin lessons.",
-  ],
+  // Under the headline: the same one-line results that sit under each testimonial video.
+  proof: testimonials.map((t) => t.line),
 };
 
 // The VSL plays from a file: drop it in public/ as vsl.mp4 (or .webm / .mov).
@@ -93,27 +104,6 @@ export const profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/jadeneoca" },
   ],
 };
-
-// Video testimonials. Names and results are Jaden's own list (2026-12-04), which overrides the
-// earlier "Doby is the only client named" rule for these six. Units checked against what each
-// client says in their video. Videos and cover frames: public/testimonial-videos/<video>.mp4/.jpg
-// (compressed from his Drive folder). Will's was filmed sideways; the card crops it to the
-// centre (his face stays in frame), and full screen shows the whole picture.
-export type Testimonial = {
-  name: string;
-  result: string;
-  context?: string;
-  video: string;
-};
-
-export const testimonials: Testimonial[] = [
-  { name: "Will", result: "2,000 → 3,000 followers", context: "after being stuck for years", video: "will" },
-  { name: "Dane", result: "$0 → $11k", context: "in two months", video: "dane" },
-  { name: "Yachi", result: "100 → 1,700 followers", video: "yachi" },
-  { name: "Remaster", result: "10 → 6,000 followers", video: "remaster" },
-  { name: "Vish", result: "5,000 → 10,000 followers", video: "vish" },
-  { name: "Eric", result: "15 → 1,400 followers", video: "eric" },
-];
 
 // Verified numbers from Jaden, kept here for reuse (the case study pages were removed 2026-12-04):
 // - An unnamed client: top trial reel 110,807 views and 2,781 follows; 5 posts total about 360K views and 8,565 follows.
