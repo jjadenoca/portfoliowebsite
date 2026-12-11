@@ -11,9 +11,10 @@ import { hero, offer, profile, site, story, testimonials } from "@/content/site"
 
 // One narrow, left-aligned column top to bottom (layout modeled on topcreatorreserve.com).
 const column = "mx-auto max-w-2xl px-5 sm:px-8";
-const section = "py-8 sm:py-12";
+// Spacing scale: 64/80px between sections, 24px from a heading to its content, 32px before a button.
+const section = "py-8 sm:py-10";
 const eyebrow = "text-sm text-muted";
-const heading = "mt-3 font-display text-3xl font-medium leading-tight sm:text-4xl";
+const heading = "font-display text-3xl font-medium leading-tight sm:text-4xl";
 
 function Check() {
   return (
@@ -40,12 +41,12 @@ export default function Home() {
   const testimonialsSection = (
     <>
       {/* Testimonials: client videos with their result, then any client text screenshots */}
-        <section id="testimonials" className={hasVsl ? section : "pb-8 pt-8 sm:pb-12 sm:pt-10"}>
+        <section id="testimonials" className={section}>
           <div className={column}>
             <>
-              <p className={eyebrow}>Testimonials</p>
+              <h2 className={heading}>Testimonials</h2>
             </>
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {testimonials.map((t) => (
                 <div key={t.video} className="h-full">
                   <figure className="tile flex h-full flex-col overflow-hidden">
@@ -58,7 +59,7 @@ export default function Home() {
                       aria-label={`${t.line.split(" ")[0]}'s testimonial video`}
                       className="aspect-[9/16] w-full bg-black object-cover"
                     />
-                    <figcaption className="p-4 text-sm leading-snug text-muted sm:text-base">
+                    <figcaption className="p-3 text-sm leading-snug text-muted">
                       <span className="font-semibold text-ink">{t.line.split(" ")[0]}</span>{" "}
                       {t.line.split(" ").slice(1).join(" ")}
                     </figcaption>
@@ -77,7 +78,7 @@ export default function Home() {
       <Header />
       <main>
         {/* 1. Headline + VSL. No fade-in, so the first screen is complete the moment it loads. */}
-        <section className={`${column} pt-12 sm:pt-20 ${hasVsl ? "pb-8 sm:pb-12" : ""}`}>
+        <section className={`${column} pt-12 sm:pt-16 ${hasVsl ? "pb-8 sm:pb-10" : ""}`}>
           <p className={eyebrow}>{hero.eyebrow}</p>
           <h1 className="mt-4 font-display text-4xl font-medium leading-[1.08] sm:text-5xl">
             <T>{hero.headline}</T>
@@ -92,10 +93,10 @@ export default function Home() {
         <section id="offer" className={section}>
           <div className={column}>
             <>
-              <p className={eyebrow}>What you get</p>
-              <div className="tile mt-4 p-6 sm:p-8">
+              <h2 className={heading}>What you get</h2>
+              <div className="tile mt-6 p-6 sm:p-8">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="font-display text-3xl font-medium">{offer.name}</h2>
+                  <h3 className="font-display text-2xl font-medium text-ink">{offer.name}</h3>
                   <p className="shrink-0 text-sm text-muted">{offer.spotsLeft} spots left</p>
                 </div>
                 <ul className="mt-6 space-y-3 border-t border-line pt-6">
@@ -116,7 +117,6 @@ export default function Home() {
         <section id="story" className={section}>
           <div className={column}>
             <>
-              <p className={eyebrow}>My story</p>
               <h2 className={heading}>{story.headline}</h2>
             </>
             <div className="mt-6 space-y-4 text-lg text-text">
@@ -128,7 +128,7 @@ export default function Home() {
             </div>
             {/* Profile card: stands in for the old then/now photos */}
             <>
-              <div className="tile mt-10 p-6">
+              <div className="tile mt-8 p-6 sm:p-8">
                 <div className="flex items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -143,7 +143,7 @@ export default function Home() {
                     <p className="text-muted">@{site.instagramHandle}</p>
                   </div>
                 </div>
-                <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-6">
+                <dl className="mt-6 flex gap-12 border-t border-line pt-6">
                   {profile.stats.map((stat) => (
                     <div key={stat.label}>
                       <dd className="font-display text-3xl font-medium text-ink">{stat.value}</dd>
@@ -168,11 +168,11 @@ export default function Home() {
               </div>
             </>
             <>
-              <h3 className="mt-10 font-display text-2xl font-medium leading-tight sm:text-3xl">
+              <h2 className={`mt-16 sm:mt-20 ${heading}`}>
                 {story.comeIn.headline}
-              </h3>
+              </h2>
             </>
-            <div className="mt-4 space-y-4 text-lg text-text">
+            <div className="mt-6 space-y-4 text-lg text-text">
               {story.comeIn.paragraphs.map((p, i) => (
                 <Fragment key={i}>
                   <p>{p}</p>
@@ -189,7 +189,7 @@ export default function Home() {
         <section id="apply" className={section}>
           <div className={column}>
             <>
-              <h2 className="font-display text-3xl font-medium leading-tight sm:text-4xl">Book a call</h2>
+              <h2 className={heading}>Book a call</h2>
             </>
             <>
               <div className="tile mt-6 p-6 sm:p-8">
