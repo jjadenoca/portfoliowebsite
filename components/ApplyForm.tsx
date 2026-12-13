@@ -3,27 +3,29 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { offer, qualify, site } from "@/content/site";
 
-// All five questions on one screen (Jaden, 2026-12-13; it was one question at a time before).
+// All seven on one screen (Jaden, 2026-12-13; it was one question at a time before; phone number and email added the same day).
 // The invest/budget question was removed the same day, so everyone goes to the free call.
 // (The paid-call routing is still in content/site.ts as qualify.downsellBudget and paidCall.)
 
-type Key = "name" | "instagram" | "followers" | "occupation" | "goal";
+type Key = "name" | "instagram" | "email" | "phone" | "followers" | "occupation" | "goal";
 type Answers = Record<Key, string>;
 
 type Question =
-  | { key: Key; kind: "text"; label: string; autoComplete?: string; placeholder?: string }
+  | { key: Key; kind: "text"; label: string; autoComplete?: string; placeholder?: string; inputType?: string }
   | { key: Key; kind: "long"; label: string }
   | { key: Key; kind: "choice"; label: string; options: string[] };
 
 const questions: Question[] = [
   { key: "name", kind: "text", label: "Name", autoComplete: "name" },
   { key: "instagram", kind: "text", label: "Instagram handle", placeholder: "@" },
+  { key: "email", kind: "text", label: "Email", autoComplete: "email", inputType: "email" },
+  { key: "phone", kind: "text", label: "Phone number", autoComplete: "tel", inputType: "tel" },
   { key: "followers", kind: "choice", label: "Current follower count on Instagram", options: qualify.followerOptions },
   { key: "occupation", kind: "choice", label: "What is your occupation?", options: qualify.occupationOptions },
   { key: "goal", kind: "long", label: "Where do you want to be with content in 90 days?" },
 ];
 
-const empty: Answers = { name: "", instagram: "", followers: "", occupation: "", goal: "" };
+const empty: Answers = { name: "", instagram: "", email: "", phone: "", followers: "", occupation: "", goal: "" };
 
 const label = "block text-base font-medium text-ink";
 const field =
@@ -32,7 +34,7 @@ const field =
 const chip =
   "flex cursor-pointer items-center rounded-xl border border-line bg-bg px-4 py-2.5 text-base text-text transition hover:border-white/25 peer-checked:border-accent peer-checked:bg-accent/15 peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40";
 
-function calendlySrc(url: string, name: string) {
+function calendlySrc(url: string, name: string, email: string) {
   const host = typeof window === "undefined" ? "" : window.location.host;
   const params = new URLSearchParams({
     embed_type: "Inline",
@@ -44,6 +46,7 @@ function calendlySrc(url: string, name: string) {
     primary_color: "5b8cff",
   });
   if (name) params.set("name", name);
+  if (email) params.set("email", email);
   return `${url}?${params.toString()}`;
 }
 
@@ -94,7 +97,7 @@ export default function ApplyForm() {
         <h3 className="font-display text-2xl font-medium leading-tight">Pick a time</h3>
         <iframe
           title="Book a call on Calendly"
-          src={calendlySrc(site.calendlyUrl, answers.name)}
+          src={calendlySrc(site.calendlyUrl, answers.name, answers.email)}
           className="mt-4 h-[1050px] w-full rounded-xl border border-line sm:h-[720px]"
         />
       </div>
@@ -140,12 +143,12 @@ export default function ApplyForm() {
             ) : (
               <input
                 className={field}
-                type="text"
+                type={q.inputType ?? "text"}
                 name={q.key}
                 autoComplete={q.autoComplete}
                 placeholder={q.placeholder}
-                autoCapitalize={q.key === "instagram" ? "none" : undefined}
-                autoCorrect={q.key === "instagram" ? "off" : undefined}
+                autoCapitalize={q.key === "instagram" || q.key === "email" ? "none" : undefined}
+                autoCorrect={q.key === "instagram" || q.key === "email" ? "off" : undefined}
                 required
                 disabled={sending}
                 value={answers[q.key]}
