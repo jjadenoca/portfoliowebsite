@@ -7,7 +7,7 @@ export default function Vsl() {
   if (!src) return null;
 
   return (
-    <div className="mt-10">
+    <div className="mt-8">
       <video
         src={src}
         poster={poster ?? undefined}

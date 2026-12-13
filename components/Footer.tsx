@@ -4,7 +4,7 @@ import T from "./T";
 export default function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm sm:px-8">
+      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm sm:px-8">
         <p className="text-muted">
           Instagram:{" "}
           {site.instagramHandle ? (

@@ -11,10 +11,10 @@ import { hero, offer, profile, site, story, testimonials } from "@/content/site"
 
 // One narrow, left-aligned column top to bottom (layout modeled on topcreatorreserve.com).
 const column = "mx-auto max-w-2xl px-5 sm:px-8";
-// Spacing scale: 64/80px between sections, 24px from a heading to its content, 32px before a button.
-const section = "py-8 sm:py-10";
+// Spacing scale (compact, 2026-12-13): 48/56px between sections, 20px from a heading to its content, 24px before a button.
+const section = "py-6 sm:py-7";
 const eyebrow = "text-sm text-muted";
-const heading = "font-display text-3xl font-medium leading-tight sm:text-4xl";
+const heading = "font-display text-2xl font-medium leading-tight sm:text-3xl";
 
 function Check() {
   return (
@@ -46,7 +46,7 @@ export default function Home() {
             <>
               <h2 className={heading}>Testimonials</h2>
             </>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {testimonials.map((t) => (
                 <div key={t.video} className="h-full">
                   <figure className="tile flex h-full flex-col overflow-hidden">
@@ -78,12 +78,12 @@ export default function Home() {
       <Header />
       <main>
         {/* 1. Headline + VSL. No fade-in, so the first screen is complete the moment it loads. */}
-        <section className={`${column} pt-12 sm:pt-16 ${hasVsl ? "pb-8 sm:pb-10" : ""}`}>
+        <section className={`${column} pt-8 sm:pt-10 ${hasVsl ? "pb-6 sm:pb-7" : ""}`}>
           <p className={eyebrow}>{hero.eyebrow}</p>
-          <h1 className="mt-4 font-display text-4xl font-medium leading-[1.08] sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-medium leading-[1.1] sm:text-4xl">
             <T>{hero.headline}</T>
           </h1>
-          <ApplyButton className="mt-8" />
+          <ApplyButton className="mt-6" />
           <Vsl />
         </section>
 
@@ -94,12 +94,12 @@ export default function Home() {
           <div className={column}>
             <>
               <h2 className={heading}>What you get</h2>
-              <div className="tile mt-6 p-6 sm:p-8">
+              <div className="tile mt-5 p-5 sm:p-6">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-2xl font-medium text-ink">{offer.name}</h3>
+                  <h3 className="font-display text-xl font-medium text-ink">{offer.name}</h3>
                   <p className="shrink-0 text-sm text-muted">{offer.spotsLeft} spots left</p>
                 </div>
-                <ul className="mt-6 space-y-3 border-t border-line pt-6">
+                <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
                   {offer.included.map((item) => (
                     <li key={item} className="flex gap-3">
                       <Check />
@@ -107,7 +107,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <ApplyButton className="mt-8 w-full" />
+                <ApplyButton className="mt-6 w-full" />
               </div>
             </>
           </div>
@@ -119,7 +119,7 @@ export default function Home() {
             <>
               <h2 className={heading}>{story.headline}</h2>
             </>
-            <div className="mt-6 space-y-4 text-lg text-text">
+            <div className="mt-5 space-y-3 text-base text-text sm:text-lg">
               {story.paragraphs.map((p, i) => (
                 <Fragment key={i}>
                   <p>{p}</p>
@@ -128,7 +128,7 @@ export default function Home() {
             </div>
             {/* Profile card: stands in for the old then/now photos */}
             <>
-              <div className="tile mt-8 p-6 sm:p-8">
+              <div className="tile mt-6 p-5 sm:p-6">
                 <div className="flex items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -136,22 +136,22 @@ export default function Home() {
                     alt={profile.name}
                     width={96}
                     height={96}
-                    className="h-20 w-20 shrink-0 rounded-full border border-line object-cover sm:h-24 sm:w-24"
+                    className="h-16 w-16 shrink-0 rounded-full border border-line object-cover sm:h-20 sm:w-20"
                   />
                   <div>
-                    <p className="font-display text-2xl font-medium text-ink">{profile.name}</p>
+                    <p className="font-display text-xl font-medium text-ink">{profile.name}</p>
                     <p className="text-muted">@{site.instagramHandle}</p>
                   </div>
                 </div>
-                <dl className="mt-6 flex gap-12 border-t border-line pt-6">
+                <dl className="mt-5 flex gap-10 border-t border-line pt-5">
                   {profile.stats.map((stat) => (
                     <div key={stat.label}>
-                      <dd className="font-display text-3xl font-medium text-ink">{stat.value}</dd>
+                      <dd className="font-display text-2xl font-medium text-ink">{stat.value}</dd>
                       <dt className="mt-1 text-sm text-muted">{stat.label}</dt>
                     </div>
                   ))}
                 </dl>
-                <ul className="mt-6 flex flex-wrap gap-2">
+                <ul className="mt-5 flex flex-wrap gap-2">
                   {profile.links.map((link) => (
                     <li key={link.label}>
                       <a
@@ -168,18 +168,18 @@ export default function Home() {
               </div>
             </>
             <>
-              <h2 className={`mt-16 sm:mt-20 ${heading}`}>
+              <h2 className={`mt-10 sm:mt-12 ${heading}`}>
                 {story.comeIn.headline}
               </h2>
             </>
-            <div className="mt-6 space-y-4 text-lg text-text">
+            <div className="mt-5 space-y-3 text-base text-text sm:text-lg">
               {story.comeIn.paragraphs.map((p, i) => (
                 <Fragment key={i}>
                   <p>{p}</p>
                 </Fragment>
               ))}
             </div>
-            <ApplyButton className="mt-8" />
+            <ApplyButton className="mt-6" />
           </div>
         </section>
 
@@ -192,7 +192,7 @@ export default function Home() {
               <h2 className={heading}>Book a call</h2>
             </>
             <>
-              <div className="tile mt-6 p-6 sm:p-8">
+              <div className="tile mt-5 p-5 sm:p-6">
                 <ApplyForm />
               </div>
             </>
