@@ -14,7 +14,7 @@ export default function Vsl() {
         controls
         playsInline
         preload="metadata"
-        className="w-full rounded-[22px] border border-line bg-black shadow-[0_30px_60px_-30px_rgba(60,25,15,0.5),0_0_50px_-20px_rgba(214,63,54,0.4)]"
+        className="w-full rounded-[22px] border border-line bg-black shadow-[0_30px_60px_-30px_rgba(20,30,70,0.5),0_0_50px_-20px_rgba(53,102,238,0.4)]"
       />
     </div>
   );

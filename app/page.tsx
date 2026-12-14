@@ -15,7 +15,7 @@ const wrap = "mx-auto max-w-5xl px-5 sm:px-8";
 const section = "py-10 sm:py-14";
 const heading = "font-display text-3xl font-medium leading-tight sm:text-4xl";
 
-// Puts the coral italic accent on one phrase, or on the last word when no phrase is given.
+// Puts the blue italic accent on one phrase, or on the last word when no phrase is given.
 function Title({ text, phrase }: { text: string; phrase?: string }) {
   const start = phrase ? text.indexOf(phrase) : text.lastIndexOf(" ") + 1;
   if (start < 0) return <>{text}</>;

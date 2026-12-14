@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable} antialiased`}>
       <body className="font-sans">
-        {/* Soft coral glows behind the page, like originstory.cc */}
+        {/* Soft blue glows behind the page */}
         <div aria-hidden="true" className="orbs">
           <i className="orb o1" />
           <i className="orb o2" />

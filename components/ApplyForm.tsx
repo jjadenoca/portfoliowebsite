@@ -42,8 +42,8 @@ function calendlySrc(url: string, name: string, email: string) {
     hide_gdpr_banner: "1",
     // Colors only apply on paid Calendly plans; otherwise the calendar stays white
     background_color: "ffffff",
-    text_color: "1c1917",
-    primary_color: "d63f36",
+    text_color: "14171f",
+    primary_color: "3566ee",
   });
   if (name) params.set("name", name);
   if (email) params.set("email", email);

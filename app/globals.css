@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
-/* Look copied from originstory.cc (Jaden, 2026-12-14): warm off-white page, near-black ink,
-   one coral-red accent, soft coral glows. The old dark/blue palette is in git (commit 045d8fa).
+/* Look copied from originstory.cc (Jaden, 2026-12-14) but in blue, so it is not a clone: cool off-white page,
+   near-black ink, one blue accent, soft blue glows. The old dark palette is in git (commit 045d8fa).
    Change colors here only. */
 :root {
-  --color-bg: #fdfdfc;
-  --color-bg-alt: #f8f5f2;
+  --color-bg: #fbfcfe;
+  --color-bg-alt: #f3f6fc;
   --color-surface: #ffffff;
-  --color-surface-2: #faf7f4;
-  --color-text: #44403c;
-  --color-ink: #1c1917; /* headings and strong text */
-  --color-muted: #78716c;
-  --color-line: rgba(28, 25, 23, 0.09);
-  --color-accent: #d63f36;
-  --color-accent-soft: #ef6e46;
+  --color-surface-2: #f6f8fd;
+  --color-text: #3f4654;
+  --color-ink: #14171f; /* headings and strong text */
+  --color-muted: #6b7280;
+  --color-line: rgba(20, 23, 31, 0.09);
+  --color-accent: #2f5fe3;
+  --color-accent-soft: #5b8cff;
 }
 
 @theme inline {
@@ -65,7 +65,7 @@ section[id] {
   outline-offset: 3px;
 }
 
-/* Coral glows. Absolutely placed down the page, behind everything. */
+/* Blue glows. Absolutely placed down the page, behind everything. */
 .orbs {
   position: absolute;
   inset: 0;
@@ -82,9 +82,9 @@ section[id] {
   opacity: 0.8;
   background: radial-gradient(
     closest-side,
-    rgba(214, 63, 54, 0.9),
-    rgba(239, 110, 70, 0.5) 45%,
-    rgba(247, 151, 92, 0.15) 72%,
+    rgba(53, 102, 238, 0.85),
+    rgba(91, 140, 255, 0.5) 45%,
+    rgba(143, 176, 255, 0.15) 72%,
     rgba(0, 0, 0, 0)
   );
 }
@@ -98,24 +98,24 @@ section[id] {
   .orb { width: 340px; height: 340px; opacity: 0.6; }
 }
 
-/* One italic word in each heading, in the coral gradient */
+/* One italic word in each heading, in the blue gradient */
 .accent {
   font-style: italic;
   padding-inline: 0.04em;
-  background-image: linear-gradient(95deg, #c3302a, #d63f36 28%, #ea6440 58%, #f58e52 82%, #f9a766);
+  background-image: linear-gradient(95deg, #1f43b8, #2f5fe3 28%, #4f7ef5 58%, #6f9aff 82%, #8fb0ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* White card: a faint border and a soft shadow with a trace of coral */
+/* White card: a faint border and a soft shadow with a trace of blue */
 .tile {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: 20px;
   box-shadow:
-    0 16px 36px -30px rgba(60, 25, 15, 0.35),
-    0 0 26px -18px rgba(214, 63, 54, 0.18);
+    0 16px 36px -30px rgba(20, 30, 70, 0.3),
+    0 0 26px -18px rgba(53, 102, 238, 0.2);
 }
 
 /* Small rounded label (the tag above the headline, the step labels) */
@@ -124,7 +124,7 @@ section[id] {
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
-  border: 1px solid rgba(214, 63, 54, 0.28);
+  border: 1px solid rgba(47, 95, 227, 0.28);
   background: rgba(255, 255, 255, 0.75);
   padding: 0.5rem 1.1rem;
   font-size: 0.84rem;
@@ -142,7 +142,7 @@ section[id] {
   font-size: 0.84rem;
   font-weight: 500;
   color: var(--color-ink);
-  box-shadow: 0 8px 20px -14px rgba(60, 25, 15, 0.35);
+  box-shadow: 0 8px 20px -14px rgba(20, 30, 70, 0.3);
 }
 .step b {
   display: inline-flex;
@@ -151,14 +151,13 @@ section[id] {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: linear-gradient(140deg, #f2793f, #d63f36);
+  background: linear-gradient(140deg, #5b8cff, #2a55d6);
   font-size: 0.74rem;
   font-weight: 600;
   color: #ffffff;
 }
 
-/* Coral gradient pill button with a glow. White text, so the gradient starts a little deeper
-   than originstory.cc's to keep the text readable. */
+/* Blue gradient pill button with a glow. White text, so the gradient stays deep enough to read. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -166,7 +165,7 @@ section[id] {
   gap: 0.5rem;
   border: 0;
   border-radius: 999px;
-  background-image: linear-gradient(140deg, #f2793f, #e4553c 42%, #d63f36);
+  background-image: linear-gradient(140deg, #4d7cf5, #3566ee 42%, #2a55d6);
   color: #ffffff;
   font-weight: 600;
   font-size: 1.03rem;
@@ -174,9 +173,9 @@ section[id] {
   cursor: pointer;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 0 0 6px rgba(239, 110, 70, 0.13),
-    0 14px 38px -8px rgba(214, 63, 54, 0.7),
-    0 0 60px -8px rgba(239, 110, 70, 0.65);
+    0 0 0 6px rgba(91, 140, 255, 0.14),
+    0 14px 38px -8px rgba(42, 85, 214, 0.65),
+    0 0 60px -8px rgba(91, 140, 255, 0.6);
   transition:
     filter 200ms ease,
     transform 200ms ease;
