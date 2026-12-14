@@ -29,10 +29,10 @@ const empty: Answers = { name: "", instagram: "", email: "", phone: "", follower
 
 const label = "block text-base font-medium text-ink";
 const field =
-  "mt-2 w-full rounded-xl border border-line bg-bg px-4 py-2.5 text-base font-normal text-ink outline-none transition placeholder:text-muted hover:border-white/25 focus:border-accent focus:ring-2 focus:ring-accent/30";
+  "mt-2 w-full rounded-xl border border-line bg-white px-4 py-2.5 text-base font-normal text-ink outline-none transition placeholder:text-muted hover:border-ink/30 focus:border-accent focus:ring-2 focus:ring-accent/30";
 // Option chips are real radio buttons (hidden), so the browser handles "required" and keyboard use
 const chip =
-  "flex cursor-pointer items-center rounded-xl border border-line bg-bg px-4 py-2.5 text-base text-text transition hover:border-white/25 peer-checked:border-accent peer-checked:bg-accent/15 peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40";
+  "flex cursor-pointer items-center rounded-xl border border-line bg-white px-4 py-2.5 text-base text-text transition hover:border-ink/30 peer-checked:border-accent peer-checked:bg-accent/15 peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40";
 
 function calendlySrc(url: string, name: string, email: string) {
   const host = typeof window === "undefined" ? "" : window.location.host;
@@ -41,9 +41,9 @@ function calendlySrc(url: string, name: string, email: string) {
     embed_domain: host,
     hide_gdpr_banner: "1",
     // Colors only apply on paid Calendly plans; otherwise the calendar stays white
-    background_color: "0b0c0f",
-    text_color: "e8e9eb",
-    primary_color: "5b8cff",
+    background_color: "ffffff",
+    text_color: "1c1917",
+    primary_color: "d63f36",
   });
   if (name) params.set("name", name);
   if (email) params.set("email", email);

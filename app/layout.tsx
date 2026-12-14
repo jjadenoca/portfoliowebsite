@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-// Same fonts as the old jadenoca.com: Bricolage Grotesque for headings, Plus Jakarta Sans for text.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Look copied from originstory.cc (Jaden, 2026-12-14): Playfair Display headings with an italic accent word,
+// Inter for text.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
@@ -39,8 +41,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${plusJakarta.variable} antialiased`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable} antialiased`}>
       <body className="font-sans">
+        {/* Soft coral glows behind the page, like originstory.cc */}
+        <div aria-hidden="true" className="orbs">
+          <i className="orb o1" />
+          <i className="orb o2" />
+          <i className="orb o3" />
+          <i className="orb o4" />
+          <i className="orb o5" />
+          <i className="orb o6" />
+        </div>
         {children}
       </body>
     </html>

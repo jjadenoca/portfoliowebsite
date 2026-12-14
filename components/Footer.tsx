@@ -3,8 +3,14 @@ import T from "./T";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm sm:px-8">
+    <footer className="mt-8 border-t border-line">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm sm:px-8">
+        <div>
+          <p className="font-display text-lg font-semibold text-ink">{site.name}</p>
+          <p className="mt-1 text-xs text-muted">
+            © {new Date().getFullYear()} {site.legalName}
+          </p>
+        </div>
         <p className="text-muted">
           Instagram:{" "}
           {site.instagramHandle ? (
@@ -19,9 +25,6 @@ export default function Footer() {
           ) : (
             <T>[TODO: confirm handle]</T>
           )}
-        </p>
-        <p className="text-xs text-muted">
-          © {new Date().getFullYear()} {site.legalName}
         </p>
       </div>
     </footer>

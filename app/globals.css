@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
-/* Palette carried over from the old jadenoca.com ("Tiles": dark glass, one cool blue accent).
+/* Look copied from originstory.cc (Jaden, 2026-12-14): warm off-white page, near-black ink,
+   one coral-red accent, soft coral glows. The old dark/blue palette is in git (commit 045d8fa).
    Change colors here only. */
 :root {
-  --color-bg: #0b0c0f;
-  --color-bg-alt: #101216;
-  --color-surface: rgba(255, 255, 255, 0.055);
-  --color-surface-2: rgba(255, 255, 255, 0.09);
-  --color-text: #e8e9eb;
-  --color-ink: #ffffff; /* headings and strong text */
-  --color-muted: #8b8f98;
-  --color-line: rgba(255, 255, 255, 0.1);
-  --color-accent: #5b8cff;
-  --color-accent-soft: #8fb0ff;
-  /* Button blue: a little deeper than the accent so white text passes contrast (4.9:1) */
-  --color-button: #3566ee;
-  --color-button-hover: #2a55d6;
+  --color-bg: #fdfdfc;
+  --color-bg-alt: #f8f5f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #faf7f4;
+  --color-text: #44403c;
+  --color-ink: #1c1917; /* headings and strong text */
+  --color-muted: #78716c;
+  --color-line: rgba(28, 25, 23, 0.09);
+  --color-accent: #d63f36;
+  --color-accent-soft: #ef6e46;
 }
 
 @theme inline {
@@ -29,17 +27,20 @@
   --color-line: var(--color-line);
   --color-accent: var(--color-accent);
   --color-accent-soft: var(--color-accent-soft);
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
+  background-color: var(--color-bg);
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--color-bg);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
   color: var(--color-text);
 }
 
@@ -51,12 +52,12 @@ h3 {
 }
 
 section[id] {
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 1.5rem;
 }
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-bg);
+  color: #ffffff;
 }
 
 :focus-visible {
@@ -64,40 +65,124 @@ section[id] {
   outline-offset: 3px;
 }
 
-/* Card surface: a faint fill and one border. Used only for things you compare or click
-   (the offer, testimonials, the form), not for every block of text. */
+/* Coral glows. Absolutely placed down the page, behind everything. */
+.orbs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.8;
+  background: radial-gradient(
+    closest-side,
+    rgba(214, 63, 54, 0.9),
+    rgba(239, 110, 70, 0.5) 45%,
+    rgba(247, 151, 92, 0.15) 72%,
+    rgba(0, 0, 0, 0)
+  );
+}
+.o1 { left: -240px; top: -80px; }
+.o2 { right: -220px; top: 620px; }
+.o3 { left: -220px; top: 1500px; }
+.o4 { right: -220px; top: 2500px; }
+.o5 { left: -220px; top: 3500px; }
+.o6 { right: -220px; top: 4400px; }
+@media (max-width: 640px) {
+  .orb { width: 340px; height: 340px; opacity: 0.6; }
+}
+
+/* One italic word in each heading, in the coral gradient */
+.accent {
+  font-style: italic;
+  padding-inline: 0.04em;
+  background-image: linear-gradient(95deg, #c3302a, #d63f36 28%, #ea6440 58%, #f58e52 82%, #f9a766);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* White card: a faint border and a soft shadow with a trace of coral */
 .tile {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 16px;
-  transition:
-    border-color 200ms ease,
-    background-color 200ms ease;
-}
-.tile-hover:hover {
-  background: var(--color-surface-2);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow:
+    0 16px 36px -30px rgba(60, 25, 15, 0.35),
+    0 0 26px -18px rgba(214, 63, 54, 0.18);
 }
 
-/* Blue pill button with white text; hover goes a shade darker (color only, no movement) */
+/* Small rounded label (the tag above the headline, the step labels) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 63, 54, 0.28);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: #ffffff;
+  padding: 0.4rem 1rem 0.4rem 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  box-shadow: 0 8px 20px -14px rgba(60, 25, 15, 0.35);
+}
+.step b {
+  display: inline-flex;
+  height: 1.5rem;
+  width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #f2793f, #d63f36);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Coral gradient pill button with a glow. White text, so the gradient starts a little deeper
+   than originstory.cc's to keep the text readable. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  border: 1px solid var(--color-button);
-  background: var(--color-button);
+  gap: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background-image: linear-gradient(140deg, #f2793f, #e4553c 42%, #d63f36);
   color: #ffffff;
   font-weight: 600;
-  padding: 0.8rem 1.6rem;
+  font-size: 1.03rem;
+  padding: 1.05rem 2.1rem;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 6px rgba(239, 110, 70, 0.13),
+    0 14px 38px -8px rgba(214, 63, 54, 0.7),
+    0 0 60px -8px rgba(239, 110, 70, 0.65);
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
+    filter 200ms ease,
     transform 200ms ease;
 }
 .btn:hover {
-  background: var(--color-button-hover);
-  border-color: var(--color-button-hover);
+  filter: brightness(1.06);
 }
 .btn:active {
   transform: scale(0.98);
@@ -109,8 +194,8 @@ section[id] {
 
 /* Unfilled placeholders: highlighted so they cannot ship by accident */
 .todo {
-  background: rgba(255, 214, 10, 0.16);
-  color: #ffe27a;
+  background: rgba(255, 214, 10, 0.35);
+  color: #6b4f00;
   border-radius: 4px;
   padding: 0 0.2em;
   -webkit-box-decoration-break: clone;
