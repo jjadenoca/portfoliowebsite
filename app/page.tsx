@@ -94,6 +94,9 @@ const forYou = {
   ],
 };
 
+// Set to true once the two lists above have his real lines (they are [TODO] placeholders now).
+const showFit = false;
+
 export default function Home() {
   return (
     <>
@@ -251,7 +254,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. Is this for you? (lists still to be written) */}
+        {/* 5. Is this for you? Hidden until the lists are written (showFit below) */}
+        {showFit && (
         <section id="fit" className={section}>
           <div className={`${wrap} text-center`}>
             <h2 className={heading}>
@@ -279,6 +283,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        )}
 
         {/* 6. Closing: his "here's where you come in", then the button */}
         <section className={`${section} pb-14 sm:pb-20`}>
